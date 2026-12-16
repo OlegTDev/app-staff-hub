@@ -68,6 +68,7 @@ services:
                 condition: service_started
         networks:
             - app-network
+            - rabbitmq_network
 
     postgres:
         image: ${REGISTRY}/postgres:${POSTGRES_TAG}
@@ -95,4 +96,6 @@ networks:
   app-network:
     driver: bridge
   web_network:
+    external: true
+  rabbitmq_network:
     external: true
