@@ -65,6 +65,7 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
     app_date: dateToStr(model?.app_date) ?? formatDateISO(dayjs()),
     user_organization: model?.to_organization ?? user?.company ?? '',
     user_name: model?.user_name ?? user?.name ?? '',
+    user_birthday: dateToStr(model?.user_birthday) ?? '',
     user_department: model?.user_department ?? user?.department ?? '',
     user_position: model?.user_position ?? user?.position ?? '',
     user_place: model?.user_place ?? user?.torm?.name ?? '',
@@ -151,6 +152,7 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
           <EmployeeDataCard
             data={{
               user_name: data.user_name,
+              user_birthday: data.user_birthday,
               user_organization: data.user_organization,
               user_department: data.user_department,
               user_position: data.user_position,

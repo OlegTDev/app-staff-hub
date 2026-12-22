@@ -1,8 +1,9 @@
-import { Card, Col, Row, Input, Divider, Button, Form } from "antd";
+import { Card, Col, Row, Input, Divider, Button, Form, DatePicker } from "antd";
 import { PlusCircleOutlined } from "@ant-design/icons";
 import { ApplicationLabels, Relative } from "../../types";
 import EmployeeDataRelatives from "./EmployeeDataRelatives";
 import { FormEmployeeFields, FormErrors, FormSetData } from "../types";
+import dayjs from "dayjs";
 
 const { Item: FormItem } = Form;
 
@@ -49,6 +50,23 @@ export default function EmployeeDataCard({ labels, data, errors, setData, dateFo
             </FormItem>
           </Col>
         ))}
+        <Col span={8}>
+          <FormItem
+            layout="vertical"
+            label={labels.user_birthday}
+            required
+            validateStatus={errors.user_birthday ? 'error' : ''}
+            help={errors.user_birthday}
+          >
+            <DatePicker
+              style={{ width: '100%' }}
+              placeholder={labels.user_birthday}
+              format={dateFormat}
+              value={data.user_birthday ? dayjs(data.user_birthday) : null}
+              onChange={(date) => setData('user_birthday', date ? date.format('YYYY-MM-DD') : '')}
+            />
+          </FormItem>
+        </Col>
         <Col span={24}>
           <Divider>Семья</Divider>
           <EmployeeDataRelatives

@@ -34,6 +34,7 @@ class DocumentSanatoriumRequest extends FormRequest
             'sanatoriumsAdditional.*' => ['numeric', 'exists:sanatoriums,id'],
             'user_organization' => ['required', 'string', 'max:200'],
             'user_name' => ['required', 'string', 'max:100'],
+            'user_birthday' => ['required', 'date', Rule::date()->format('Y-m-d')],
             'user_department' => ['required', 'string', 'max:100'],
             'user_position' => ['required', 'string', 'max:100'],
             'user_place' => ['required', 'string', 'max:50'],

@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
  * @property int $sanatorium_id
  * @property \Carbon\CarbonInterface $app_date
  * @property string $user_name
+ * @property \Carbon\CarbonInterface|null $user_birthday
  * @property string $user_organization
  * @property string $user_department
  * @property string $user_position
@@ -39,7 +40,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 #[Fillable([
     'to_organization', 'to_manager_name', 'sanatorium_id', 'app_date', 'user_name', 'user_organization',
     'user_department', 'user_position', 'user_place', 'user_telephone_inner', 'user_telephone_outer',
-    'user_relatives', 'vacation_start', 'vacation_end', 'any_date_during_vacation', 'arrival_date_from',
+    'user_relatives', 'user_birthday', 'vacation_start', 'vacation_end', 'any_date_during_vacation', 'arrival_date_from',
     'arrival_date_to',
 ])]
 #[Table('document_sanatoriums')]
@@ -49,6 +50,7 @@ class DocumentSanatorium extends Model implements RenderableDocument
 
     protected $casts = [
         'user_relatives' => 'array',
+        'user_birthday' => 'date:Y-m-d',
         'app_date' => 'date:Y-m-d',
         'vacation_start' => 'date:Y-m-d',
         'vacation_end' => 'date:Y-m-d',

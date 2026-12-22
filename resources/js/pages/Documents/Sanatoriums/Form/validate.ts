@@ -48,6 +48,7 @@ const validateUserData = (data: FormFields, setError: setErrorInertia, labels: A
   });
   const userDataValidateSchema = z.object({
     user_name: z.string().min(5, requiredTextFieldMessage(labels.user_name)),
+    user_birthday: z.string().min(10, requiredTextFieldMessage(labels.user_birthday)),
     user_organization: z.string().min(2, requiredTextFieldMessage(labels.user_organization)),
     user_department: z.string().min(2, requiredTextFieldMessage(labels.user_department)),
     user_position: z.string().min(2, requiredTextFieldMessage(labels.user_position)),
