@@ -45,7 +45,7 @@ const dateToStr = (date?: string): string | undefined => {
 
 const STEPS = [
   { key: 'employee', title: 'Данные сотрудника' },
-  { key: 'destination', title: 'Куда направляется' },
+  { key: 'destination', title: 'Информация о руководителе' },
   { key: 'period', title: 'Период отпуска' },
   { key: 'sanatorium', title: 'Санаторий' },
   { key: 'confirm', title: 'Подтверждение' },
@@ -170,7 +170,7 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
       )}
 
       {currentStepData === 1 && (
-        <Card title="Куда направляется">
+        <Card title="Информация о руководителе">
           <Row gutter={[32, 32]}>
             <Col span={24}>
               <strong>Руководителю</strong>
