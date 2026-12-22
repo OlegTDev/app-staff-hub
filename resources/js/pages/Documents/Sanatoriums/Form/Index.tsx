@@ -255,7 +255,7 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
                   placeholder={labels.sanatorium}
                   allowClear
                   value={data.sanatorium_id}
-                  options={sanatoriums.map((sanatorium) => ({ value: sanatorium.id, label: sanatorium.name }))}
+                  options={sanatoriums.map((sanatorium) => ({ value: sanatorium.id, label: `${sanatorium.name} (${sanatorium.city})` }))}
                   onChange={(sanatoriumId) => {
                     const updateAdditional = data.sanatoriumsAdditional.filter(id => id !== sanatoriumId);
                     setData('sanatorium_id', sanatoriumId);
@@ -275,7 +275,7 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
                   placeholder={labels.sanatoriumsAdditional}
                   allowClear
                   mode="multiple"
-                  options={availableAdditionalSanatoriums.map((item) => ({ value: item.id, label: item.name }))}
+                  options={availableAdditionalSanatoriums.map((item) => ({ value: item.id, label: `${item.name} (${item.city})` }))}
                   value={data.sanatoriumsAdditional}
                   onChange={(values) => { setData('sanatoriumsAdditional', values); }}
                 />
