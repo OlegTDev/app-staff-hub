@@ -33,7 +33,7 @@ export default function Edit({ documentSanatorium, sanatoriums, labels, settings
       <Title level={2} text={title} />
 
       <Form
-        model={{...documentSanatorium, agree: true }}
+        model={documentSanatorium}
         labels={labels}
         sanatoriums={sanatoriums}
         actionUrl={route('documents.sanatoriums.update', { id: documentSanatorium.id })}

@@ -16,7 +16,7 @@ const { Item: FormItem } = Form;
 const { RangePicker } = DatePicker;
 
 type FormProps = {
-  model?: Application & { agree: boolean };
+  model?: Application;
   labels: ApplicationLabels;
   sanatoriums: Sanatorium[];
   actionUrl: string;
@@ -78,7 +78,6 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
     arrival_date_from: dateToStr(model?.arrival_date_from),
     arrival_date_to: dateToStr(model?.arrival_date_to),
     sanatoriumsAdditional: model?.sanatoriumsAdditional.map(s => s.id) || [],
-    agree: false,
     _currentStep: initialStep,
     send: false,
   });
@@ -366,13 +365,9 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
             />
           )}
           <FormItem>
-            <Checkbox
-              style={{ fontWeight: 'bold' }}
-              checked={data.agree}
-              onChange={(e) => setData('agree', e.target.checked)}
-            >
+            <div style={{ fontWeight: 'bold' }}>
               {/*labels?.agree_text || */'В случае отказа от путёвок, выделенных мне и моей семье, обязуюсь найти кандидатов на санаторно-курортное лечение'}
-            </Checkbox>
+            </div>
           </FormItem>
         </Card>
       )}
@@ -390,7 +385,7 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
             Далее
           </Button>
         ) : (
-          <Button type="primary" loading={processing} disabled={!data.agree} onClick={() => setIsPdfPreviewOpen(true)}>
+          <Button type="primary" loading={processing} onClick={() => setIsPdfPreviewOpen(true)}>
             Далее
           </Button>
         )}
