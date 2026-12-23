@@ -45,6 +45,8 @@ class SendSanatoriumApplicationTest extends TestCase
             'sanatoriumsAdditional' => [],
             'user_organization' => 'ООО Ромашка',
             'user_name' => 'Иванов Иван Иванович',
+            'user_name_genitive' => 'Иванова Ивана Ивановича',
+            'user_name_dative' => 'Иванову Ивану Ивановичу',
             'user_birthday' => '1990-05-15',
             'user_department' => 'ИТ',
             'user_position' => 'Программист',

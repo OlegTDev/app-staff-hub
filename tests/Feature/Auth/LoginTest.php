@@ -25,9 +25,9 @@ class LoginTest extends TestCase
     {
         config(['auth.providers.users.driver' => 'eloquent']);
 
-        $user = User::factory()->make(['name' => 'josh']);
+        User::factory()->make(['name' => 'josh']);
 
-        $this->mock(AuthService::class, function ($mock) use ($user) {
+        $this->mock(AuthService::class, function ($mock) {
             $mock->shouldReceive('attemptLogin')
                 ->once()
                 ->with('eloquent', 'josh', 'password', true)

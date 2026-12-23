@@ -30,8 +30,11 @@ class UserTest extends TestCase
 
     public function test_it_roles(): void
     {
-        /** @var Role[] */
-        [$role1,,,$role2,] = Role::factory()->count(5)->create();
+        $roles = Role::factory()->count(5)->create();
+        /** @var Role $role1 */
+        $role1 = $roles->first();
+        /** @var Role $role2 */
+        $role2 = $roles->last();
 
         $user = User::factory()->create();
         $user->roles()->attach([$role1->id, $role2->id]);
