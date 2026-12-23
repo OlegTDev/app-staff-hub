@@ -42,6 +42,11 @@ class DocumentSanatoriumPdfMapper
         return $this->documentSanatorium->user_name_dative;
     }
 
+    public function getUserBirthday()
+    {
+        return $this->documentSanatorium->user_birthday?->format($this->dateFormat);
+    }
+
     public function getUserDepartment(): string|null
     {
         return $this->documentSanatorium->user_department;
