@@ -1,6 +1,6 @@
 import { BaseFilters, PaginatedData } from "@/types/pagination";
 import { Head, router } from "@inertiajs/react";
-import { EyeOutlined, EditOutlined, DeleteOutlined, BankTwoTone, IdcardTwoTone, PhoneTwoTone, CalendarOutlined, RedoOutlined } from "@ant-design/icons";
+import { EyeOutlined, EditOutlined, DeleteOutlined, BankTwoTone, IdcardTwoTone, PhoneTwoTone, CalendarOutlined, RedoOutlined, BookOutlined } from "@ant-design/icons";
 import { Button, Divider, Drawer, Popconfirm, Space, Table, Tag, Tooltip, Typography } from "antd";
 import { Application, ApplicationLabels } from "./types";
 import { usePageBreadcrumbs } from "@/hooks/usePageBreadcrumbs";
@@ -48,6 +48,9 @@ export default function Index({ items, query, labels, isModerator, isAdmin }: Pa
 
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [selectedDocumentId, setSelectedDocumentId] = useState<number | null>(null);
+  const [memoDrawerVisible, setMemoDrawerVisible] = useState(false);
+
+  const memoUrl = '/docs/memo.pdf';
 
   const handleView = (record: Application) => {
     setSelectedDocumentId(record.document.id);
@@ -236,7 +239,10 @@ export default function Index({ items, query, labels, isModerator, isAdmin }: Pa
       <Title level={2} text={title} />
 
       <div style={{ marginBottom: 16 }}>
-        <Button onClick={() => router.get(route('documents.sanatoriums.create'))}>Создать заявление</Button>
+        <Space>
+          <Button onClick={() => router.get(route('documents.sanatoriums.create'))}>Создать заявление</Button>
+          <Button icon={<BookOutlined />} onClick={() => setMemoDrawerVisible(true)}>Памятка</Button>
+        </Space>
       </div>
 
       <Table<Application>
@@ -268,6 +274,20 @@ export default function Index({ items, query, labels, isModerator, isAdmin }: Pa
         {selectedDocumentId &&
           <PdfPreview url={route('documents.pdf', { document: selectedDocumentId })} />
         }
+      </Drawer>
+
+      <Drawer
+        title="Памятка"
+        size={PDF_PREVIEW_WIDTH}
+        placement="right"
+        open={memoDrawerVisible}
+        onClose={() => setMemoDrawerVisible(false)}
+        destroyOnHidden
+        extra={
+          <Button onClick={() => window.open(memoUrl, '_blank')}>Скачать</Button>
+        }
+      >
+        <PdfPreview url={memoUrl} />
       </Drawer>
     </>
   );
