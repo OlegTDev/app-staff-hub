@@ -32,6 +32,16 @@ class DocumentSanatoriumPdfMapper
         return $this->documentSanatorium->user_name;
     }
 
+    public function getUserNameGenitive(): string|null
+    {
+        return $this->documentSanatorium->user_name_genitive;
+    }
+
+    public function getUserNameDative(): string|null
+    {
+        return $this->documentSanatorium->user_name_dative;
+    }
+
     public function getUserDepartment(): string|null
     {
         return $this->documentSanatorium->user_department;

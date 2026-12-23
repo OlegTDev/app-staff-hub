@@ -19,6 +19,8 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
  * @property int $sanatorium_id
  * @property \Carbon\CarbonInterface $app_date
  * @property string $user_name
+ * @property string|null $user_name_genitive
+ * @property string|null $user_name_dative
  * @property \Carbon\CarbonInterface|null $user_birthday
  * @property string $user_organization
  * @property string $user_department
@@ -38,7 +40,8 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
  * @property-read \Illuminate\Database\Eloquent\Collection<Sanatorium> $sanatoriumsAdditional
  */
 #[Fillable([
-    'to_organization', 'to_manager_name', 'sanatorium_id', 'app_date', 'user_name', 'user_organization',
+    'to_organization', 'to_manager_name', 'sanatorium_id', 'app_date', 'user_name', 'user_name_genitive',
+    'user_name_dative', 'user_organization',
     'user_department', 'user_position', 'user_place', 'user_telephone_inner', 'user_telephone_outer',
     'user_relatives', 'user_birthday', 'vacation_start', 'vacation_end', 'any_date_during_vacation', 'arrival_date_from',
     'arrival_date_to',

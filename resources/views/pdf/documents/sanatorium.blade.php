@@ -79,7 +79,7 @@
                 <strong>{{ $data->getManagerName() }}</strong><br>
                 {{ $data->getUserOrganization() }} ({{ $data->getUserPlace() }})
                 <br>
-                <strong>{{ $data->getUserName() }}</strong><br>
+                <strong>{{ $data->getUserNameGenitive() }}</strong><br>
                 {{ Str::lower($data->getUserPosition()) }}<br />
                 {{ Str::lower($data->getUserDepartment()) }}<br />
                 тел. раб.: {{ $data->getUserTelephoneInner() }}<br>
