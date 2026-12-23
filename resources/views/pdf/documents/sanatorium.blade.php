@@ -31,20 +31,17 @@
         }
         .title {
             text-align: center;
-            font-weight: bold;
             font-size: 16px;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
             letter-spacing: 1px;
         }
         .text-justify {
             text-align: justify;
             text-indent: 30px; /* Красная строка */
-            margin-bottom: 15px;
         }
         .list-item {
             text-align: justify;
             margin-left: 30px;
-            margin-bottom: 8px;
         }
         .warning-title {
             text-align: center;
@@ -75,13 +72,13 @@
             <td>
             </td>
             <td class="header-right">
-                {{ $data->getOrganizationName() }}<br>
-                <strong>{{ $data->getManagerName() }}</strong><br>
-                {{ $data->getUserOrganization() }} ({{ $data->getUserPlace() }})
-                <br>
-                <strong>{{ $data->getUserNameGenitive() }}</strong><br>
+                Руководителю {{ $data->getOrganizationName() }}<br>
+                {{ $data->getManagerName() }}<br>
+
                 {{ Str::lower($data->getUserPosition()) }}<br />
-                {{ Str::lower($data->getUserDepartment()) }}<br />
+                {{ Str::lower($data->getUserDepartment()) }}
+                {{ $data->getUserOrganization() }} ({{ $data->getUserPlace() }})<br>
+                {{ $data->getUserNameGenitive() }}<br>
                 тел. раб.: {{ $data->getUserTelephoneInner() }}<br>
                 тел. сот.: {{ $data->getUserTelephoneOuter() }}
             </td>
@@ -95,21 +92,25 @@
             $totalVacationPackages = count($data->getUserRelatives()) + 1;
         @endphp
         Прошу выделить {{ $totalVacationPackages }} {{ trans_choice('documents.count_vacation_packages', $totalVacationPackages, ['count' => $totalVacationPackages]) }}
-        мне{{ $totalVacationPackages > 1 ? ' и моей семье:' : '' }}
+        мне{{ $totalVacationPackages > 1 ? ' и моей семье' : '' }}:
     </div>
 
+    1. {{ $data->getUserName() }} {{ $data->getUserBirthday() }} г.р., {{ $data->getUserPosition() }} {{ $data->getUserDepartment() }}
+    {{ $data->getUserRelatives() ? ';' : '' }}
+    <br />
     @foreach($data->getUserRelatives() as $index => $member)
-        <div class="list-item">
-            {{ $index + 1 }}. {{ $member['type'] }} <strong>{{ $member['name'] }}</strong> {{ $member['birthdate'] }} г.р.{{ $member['description'] ?? '' }}
-        </div>
+        {{ $index + 2 }}. {{ $member['type'] }} {{ $member['name'] }} {{ $member['birthdate'] }} г.р.{{ $member['description'] ?? '' }}
+        @if(!$loop->last)
+            ;<br />
+        @endif
     @endforeach
 
-    <div class="list-item" style="margin-top: 10px;">
-        на санаторно-курортное лечение в санаторий-профилакторий «{{ $data->getMainSanatoriumName() }}» г. {{ $data->getMainSanatoriumCity() }}.
+    <div>
+        на санаторно-курортное лечение в санаторий «{{ $data->getMainSanatoriumName() }}» {{ $data->getMainSanatoriumCity() }}.
     </div>
 
     <!-- Условия периода -->
-    <div class="text-justify" style="margin-top: 20px;">
+    <div class="text-justify">
         Период отпуска с {{ $data->getVacationDateStart() }} по {{ $data->getVacationDateEnd() }}.
         Желаемая дата заезда:
         @if ($data->anyDateDuringVacation())
@@ -117,20 +118,20 @@
         @else
             с {{ $data->arrivalDateFrom() }} по {{ $data->arrivalDateTo() }}.
         @endif
-        В отсутствии желаемого периода в санаторий-профилакторий «{{ $data->getMainSanatoriumName() }}» г. {{ $data->getMainSanatoriumCity() }}
+        В отсутствии желаемого периода в санаторий «{{ $data->getMainSanatoriumName() }}» {{ $data->getMainSanatoriumCity() }}
         @if (count($data->sanatoriumsAdditional()) > 0)
             рассматриваю другие санатории:
-            @foreach ($data->sanatoriumsAdditional() as $sanatoriumAdditional)
-                «{{ $sanatoriumAdditional['name'] }}» г. {{ $sanatoriumAdditional['city'] }}
+            @foreach ($data->sanatoriumsAdditional() as $index => $sanatoriumAdditional)
+                {{ $index + 1 }}. «{{ $sanatoriumAdditional['name'] }}» {{ $sanatoriumAdditional['city'] }}
             @endforeach
         @else
             другие санатории не рассматриваю.
         @endif
     </div>
 
-    <div class="text-justify" style="font-weight: bold;">
-        В случае отказа от путёвок, выделенных мне{{ $totalVacationPackages > 1 ? ' и моей семье' : '' }},
-        обязуюсь найти кандидатов на санаторно-курортное лечение.
+    <div class="text-justify" style="font-style: italic; margin-top: 10px;">
+        В случае отказа от путёвок, обязуюсь найти кандидатов на количество
+        путёвок выделенных моей семье на санаторно-курортное лечение.
     </div>
 
     <!-- Подпись и дата -->
