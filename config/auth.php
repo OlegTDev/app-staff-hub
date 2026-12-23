@@ -79,6 +79,7 @@ return [
                     'department' => 'department',
                     'position' => 'title',
                     'telephone' => 'telephoneNumber',
+                    'torm_code' => 'postalCode',
                 ],
                 'sync_existing' => [
                     'login' => 'sAMAccountName',
