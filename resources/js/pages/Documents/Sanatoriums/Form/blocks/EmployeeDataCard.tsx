@@ -3,6 +3,7 @@ import { PlusCircleOutlined } from "@ant-design/icons";
 import { ApplicationLabels, Relative } from "../../types";
 import EmployeeDataRelatives from "./EmployeeDataRelatives";
 import { FormEmployeeFields, FormErrors, FormSetData } from "../types";
+import { declineFio } from "@/utils/declineFio";
 import dayjs from "dayjs";
 
 const { Item: FormItem } = Form;
@@ -35,17 +36,40 @@ export default function EmployeeDataCard({ labels, data, errors, setData, dateFo
   return (
     <Card title="Данные сотрудника">
       <Row gutter={[12, 12]}>
-        {(['user_name', 'user_organization', 'user_department', 'user_position', 'user_place', 'user_telephone_inner', 'user_telephone_outer'] as const).map((attribute) => (
+        {([
+          'user_name',
+          'user_name_genitive',
+          'user_name_dative',
+          'user_organization',
+          'user_department',
+          'user_position',
+          'user_place',
+          'user_telephone_inner',
+          'user_telephone_outer',
+        ] as const).map((attribute) => (
           <Col span={8} key={attribute}>
             <FormItem
               layout="vertical"
               label={labels[attribute]}
               validateStatus={errors[attribute] ? 'error' : ''}
               help={errors[attribute]}
+              extra={
+                attribute === 'user_name_genitive' || attribute === 'user_name_dative'
+                  ? 'Подставляется автоматически из ФИО, можно изменить'
+                  : undefined
+              }
             >
               <Input
-                value={data[attribute]}
-                onChange={e => setData(attribute, e.target.value)}
+                value={data[attribute] ?? ''}
+                onChange={e => {
+                  const value = e.target.value;
+                  setData(attribute, value);
+                  if (attribute === 'user_name') {
+                    const { genitive, dative } = declineFio(value);
+                    setData('user_name_genitive', genitive);
+                    setData('user_name_dative', dative);
+                  }
+                }}
               />
             </FormItem>
           </Col>

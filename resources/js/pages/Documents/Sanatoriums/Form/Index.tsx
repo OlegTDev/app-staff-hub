@@ -11,6 +11,7 @@ import { validate } from "./validate";
 import { useEffect, useRef, useState } from "react";
 import { PDF_PREVIEW_WIDTH, PdfPreview } from "../PdfPreview";
 import { SaveOutlined, SendOutlined } from "@ant-design/icons";
+import { declineFio } from "@/utils/declineFio";
 
 const { Item: FormItem } = Form;
 const { RangePicker } = DatePicker;
@@ -58,13 +59,18 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
 
   const initialStep = model ? STEPS.length - 1 : 0;
 
+  const initialUserName = model?.user_name ?? user?.name ?? '';
+  const initialDeclined = declineFio(initialUserName);
+
   const { data, setData, post, put, errors, setError, clearErrors, processing } = useForm<FormFields & { _currentStep: number, send: boolean }>({
     to_organization: model?.to_organization ?? settings?.organization ?? '',
     to_manager_name: model?.to_manager_name ?? settings?.manager ?? '',
     sanatorium_id: model?.sanatorium_id ?? undefined,
     app_date: dateToStr(model?.app_date) ?? formatDateISO(dayjs()),
     user_organization: model?.to_organization ?? user?.company ?? '',
-    user_name: model?.user_name ?? user?.name ?? '',
+    user_name: initialUserName,
+    user_name_genitive: model?.user_name_genitive ?? initialDeclined.genitive,
+    user_name_dative: model?.user_name_dative ?? initialDeclined.dative,
     user_birthday: dateToStr(model?.user_birthday) ?? '',
     user_department: model?.user_department ?? user?.department ?? '',
     user_position: model?.user_position ?? user?.position ?? '',
@@ -151,6 +157,8 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
           <EmployeeDataCard
             data={{
               user_name: data.user_name,
+              user_name_genitive: data.user_name_genitive,
+              user_name_dative: data.user_name_dative,
               user_birthday: data.user_birthday,
               user_organization: data.user_organization,
               user_department: data.user_department,

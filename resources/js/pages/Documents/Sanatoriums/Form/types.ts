@@ -2,6 +2,8 @@ import { Relative } from "../types";
 
 export type FormEmployeeFields = {
   user_name?: string;
+  user_name_genitive?: string;
+  user_name_dative?: string;
   user_birthday?: string;
   user_organization?: string;
   user_department?: string;
