@@ -13,7 +13,7 @@ final class SanatoriumMailComposer
 {
     private const SUBJECT = 'Заявление на санаторно-курортное лечение';
 
-    private const BODY = '<p>Во вложении заявление на санаторно-курортное лечение.</p>';
+    private const BODY = 'Во вложении заявление на санаторно-курортное лечение.';
 
     public function compose(DocumentDelivery $delivery, string $pdfContent): OutboundMailData
     {
