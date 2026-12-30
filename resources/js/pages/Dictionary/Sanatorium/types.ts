@@ -15,6 +15,7 @@ export type Sanatorium = {
   medical_profiles: string[];
   description?: string;
   photo_thumbnail?: string;
+  sort_order: number;
   created_at: string;
   updated_at: string;
 
@@ -31,6 +32,7 @@ export type SanatoriumLabels = {
   medical_profiles: string;
   description: string;
   photo_thumbnail: string;
+  sort_order: string;
   photos: string;
   created_at: string;
   updated_at: string;

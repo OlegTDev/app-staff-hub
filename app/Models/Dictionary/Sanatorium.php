@@ -2,11 +2,14 @@
 
 namespace App\Models\Dictionary;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
 
 /**
  * @property int $id
@@ -18,15 +21,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string[] $medical_profiles
  * @property string|null $description
  * @property string|null $photo_thumbnail
- * @property \Carbon\CarbonInterface $created_at
- * @property \Carbon\CarbonInterface $updated_at
- *
- * @property-read \Illuminate\Support\Collection<SanatoriumPhoto> $photos
+ * @property int $sort_order
+ * @property CarbonInterface $created_at
+ * @property CarbonInterface $updated_at
+ * @property-read Collection<SanatoriumPhoto> $photos
  */
-#[Fillable(['name', 'city', 'address', 'infrastructure', 'services', 'medical_profiles', 'description'])]
+#[Fillable(['name', 'city', 'address', 'infrastructure', 'services', 'medical_profiles', 'description', 'sort_order'])]
 class Sanatorium extends Model
 {
-    use SoftDeletes, HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'sanatoriums';
 
@@ -39,5 +42,13 @@ class Sanatorium extends Model
     public function photos(): HasMany
     {
         return $this->hasMany(SanatoriumPhoto::class, 'sanatorium_id');
+    }
+
+    /**
+     * Отсортировать санатории по пользовательскому порядку.
+     */
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderByDesc('sort_order')->orderBy('id');
     }
 }

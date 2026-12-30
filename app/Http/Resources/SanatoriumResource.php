@@ -2,12 +2,13 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Dictionary\Sanatorium;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * @mixin \App\Models\Dictionary\Sanatorium
+ * @mixin Sanatorium
  */
 class SanatoriumResource extends JsonResource
 {
@@ -22,16 +23,17 @@ class SanatoriumResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'city' => $this->city,
-            'address' => $this ->address,
+            'address' => $this->address,
             'infrastructure' => $this->infrastructure,
             'services' => $this->services,
             'medical_profiles' => $this->medical_profiles,
             'description' => $this->description,
             'photo_thumbnail' => $this->photo_thumbnail ? Storage::url($this->photo_thumbnail) : null,
+            'sort_order' => $this->sort_order,
             'created_at' => $this->created_at,
-            'updated_at'=> $this->updated_at,
+            'updated_at' => $this->updated_at,
 
-            'photos' => $this->whenLoaded('photos', fn() => SanatoriumPhotoResource::collection($this->photos)),
+            'photos' => $this->whenLoaded('photos', fn () => SanatoriumPhotoResource::collection($this->photos)),
         ];
     }
 }

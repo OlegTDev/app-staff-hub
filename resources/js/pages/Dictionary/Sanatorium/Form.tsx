@@ -1,6 +1,6 @@
 import { useForm } from "@inertiajs/react";
 import { Sanatorium, SanatoriumLabels } from "./types";
-import { Form as AntdForm, Input, Row, Col, Select, Upload, Button, UploadFile } from "antd";
+import { Form as AntdForm, Input, InputNumber, Row, Col, Select, Upload, Button, UploadFile } from "antd";
 import { UploadOutlined, PlusOutlined } from "@ant-design/icons";
 
 interface PageProps {
@@ -31,6 +31,7 @@ export default function Form({method, route, model, labels}: PageProps): React.J
           ? String(model.medical_profiles).split(",")
           : [],
       description: model?.description || "",
+      sort_order: model?.sort_order ?? 0,
       photo_thumbnail: null as UploadFile|null,
       images: [] as UploadFile[],
     });
@@ -155,6 +156,22 @@ export default function Form({method, route, model, labels}: PageProps): React.J
               rows={4}
               value={data.description}
               onChange={(e) => setData("description", e.target.value)}
+            />
+          </AntdForm.Item>
+        </Col>
+        <Col span={8}>
+          <AntdForm.Item
+            layout="vertical"
+            label={labels.sort_order}
+            validateStatus={errors.sort_order ? 'error' : ''}
+            help={errors.sort_order}
+          >
+            <InputNumber
+              style={{ width: '100%' }}
+              min={0}
+              placeholder={labels.sort_order}
+              value={data.sort_order}
+              onChange={(value) => setData('sort_order', value ?? 0)}
             />
           </AntdForm.Item>
         </Col>
