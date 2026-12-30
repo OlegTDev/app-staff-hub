@@ -2,6 +2,7 @@
 
 namespace App\Models\Sanatorium;
 
+use App\Services\Pdf\RussianCaseDeclensionService;
 
 class DocumentSanatoriumPdfMapper
 {
@@ -55,6 +56,24 @@ class DocumentSanatoriumPdfMapper
     public function getUserPosition(): string|null
     {
         return $this->documentSanatorium->user_position;
+    }
+
+    public function getUserPositionGenitive(): string|null
+    {
+        $position = $this->documentSanatorium->user_position;
+
+        return $position === null
+            ? null
+            : app(RussianCaseDeclensionService::class)->genitive($position);
+    }
+
+    public function getUserDepartmentGenitive(): string|null
+    {
+        $department = $this->documentSanatorium->user_department;
+
+        return $department === null
+            ? null
+            : app(RussianCaseDeclensionService::class)->genitive($department);
     }
 
     public function getUserTelephoneInner(): string|null

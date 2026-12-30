@@ -75,8 +75,8 @@
                 Руководителю {{ $data->getOrganizationName() }}<br>
                 {{ $data->getManagerName() }}<br>
 
-                {{ Str::lower($data->getUserPosition()) }}<br />
-                {{ Str::lower($data->getUserDepartment()) }}
+                от {{ Str::lower($data->getUserPositionGenitive()) }}<br />
+                {{ Str::lower($data->getUserDepartmentGenitive()) }}
                 {{ $data->getUserOrganization() }} ({{ $data->getUserPlace() }})<br>
                 {{ $data->getUserNameGenitive() }}<br>
                 тел. раб.: {{ $data->getUserTelephoneInner() }}<br>
