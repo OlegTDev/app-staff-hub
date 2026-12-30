@@ -58,22 +58,14 @@ class DocumentSanatoriumPdfMapper
         return $this->documentSanatorium->user_position;
     }
 
-    public function getUserPositionGenitive(): string|null
+    public function getUserPositionGenitive(): string
     {
-        $position = $this->documentSanatorium->user_position;
-
-        return $position === null
-            ? null
-            : app(RussianCaseDeclensionService::class)->genitive($position);
+        return app(RussianCaseDeclensionService::class)->genitive($this->documentSanatorium->user_position);
     }
 
-    public function getUserDepartmentGenitive(): string|null
+    public function getUserDepartmentGenitive(): string
     {
-        $department = $this->documentSanatorium->user_department;
-
-        return $department === null
-            ? null
-            : app(RussianCaseDeclensionService::class)->genitive($department);
+        return app(RussianCaseDeclensionService::class)->genitive($this->documentSanatorium->user_department);
     }
 
     public function getUserTelephoneInner(): string|null
