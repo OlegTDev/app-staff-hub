@@ -1,5 +1,5 @@
 import { Card, Col, Row, Form, Button, Select, DatePicker, Checkbox, Alert, Input, Steps, Drawer, Space } from "antd";
-import { Application, ApplicationLabels } from "../types";
+import { Application, ApplicationLabels, Relative } from "../types";
 import { useForm } from "@inertiajs/react";
 import { useAuth } from "@/hooks/useAuth";
 import { Sanatorium } from "@/pages/Dictionary/Sanatorium/types";
@@ -44,6 +44,15 @@ const dateToStr = (date?: string): string | undefined => {
   return formatDateISO(strToDate(date));
 };
 
+const normalizeRelatives = (relatives: Relative[]): Relative[] => {
+  const usedIds = new Set<string>();
+  return relatives.map((relative) => {
+    const id = relative.id && !usedIds.has(relative.id) ? relative.id : crypto.randomUUID();
+    usedIds.add(id);
+    return id === relative.id ? relative : { ...relative, id };
+  });
+};
+
 const STEPS = [
   { key: 'employee', title: 'Данные сотрудника' },
   { key: 'destination', title: 'Информация о руководителе' },
@@ -77,7 +86,7 @@ export function Index({ labels, sanatoriums, model, actionUrl, isNewRecord, sett
     user_place: model?.user_place ?? user?.torm?.name ?? '',
     user_telephone_inner: model?.user_telephone_inner ?? user?.telephone ?? '',
     user_telephone_outer: model?.user_telephone_outer ?? '',
-    user_relatives: model?.user_relatives ?? [],
+    user_relatives: normalizeRelatives(model?.user_relatives ?? []),
     vacation_start: dateToStr(model?.vacation_start) ?? '',
     vacation_end: dateToStr(model?.vacation_end) ?? '',
     any_date_during_vacation: model?.any_date_during_vacation ?? true,
