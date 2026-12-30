@@ -10,14 +10,16 @@ use App\Http\Resources\DocumentSanatoriumResource;
 use App\Http\Resources\SanatoriumResource;
 use App\Models\Dictionary\Sanatorium;
 use App\Models\Document;
-use App\Models\Sanatorium\DocumentSanatorium;
 use App\Models\DocumentStatus;
+use App\Models\Sanatorium\DocumentSanatorium;
+use App\Models\User;
 use App\Services\DocumentSanatoriumService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class DocumentSanatoriumController extends Controller
 {
@@ -26,9 +28,9 @@ class DocumentSanatoriumController extends Controller
     /**
      * @route GET /documents/sanatoriums
      */
-    public function index(Request $request, DocumentSanatoriumService $documentSanatoriumService): \Inertia\Response
+    public function index(Request $request, DocumentSanatoriumService $documentSanatoriumService): Response
     {
-        /** @var \App\Models\User */
+        /** @var User */
         $user = auth()->user();
         $isModerator = $user->hasRoles(UserRole::SANATORIUM_MODERATOR->value);
         $isAdmin = $user->hasRole(UserRole::ADMIN->value);
@@ -53,9 +55,10 @@ class DocumentSanatoriumController extends Controller
     /**
      * @route GET /documents/sanatoriums/create
      */
-    public function create(): \Inertia\Response
+    public function create(): Response
     {
-        $sanatoriums = SanatoriumResource::collection(Sanatorium::get());
+        $sanatoriums = SanatoriumResource::collection(Sanatorium::ordered()->get());
+
         return Inertia::render('Documents/Sanatoriums/Create', [
             'labels' => config('labels.document_sanatorium'),
             'sanatoriums' => $sanatoriums,
@@ -103,7 +106,7 @@ class DocumentSanatoriumController extends Controller
     /**
      * @route GET /documents/sanatoriums/{documentSanatorium}/edit
      */
-    public function edit(DocumentSanatorium $documentSanatorium): \Inertia\Response
+    public function edit(DocumentSanatorium $documentSanatorium): Response
     {
         $this->authorize('update', $documentSanatorium);
 
@@ -112,7 +115,7 @@ class DocumentSanatoriumController extends Controller
         return Inertia::render('Documents/Sanatoriums/Edit', [
             'labels' => config('labels.document_sanatorium'),
             'documentSanatorium' => DocumentSanatoriumResource::make($documentSanatorium),
-            'sanatoriums' => SanatoriumResource::collection(Sanatorium::get()),
+            'sanatoriums' => SanatoriumResource::collection(Sanatorium::ordered()->get()),
             'settings' => [
                 'organization' => config('settings.organization.normal'),
                 'manager' => config('settings.manager.toShort'),
@@ -147,7 +150,7 @@ class DocumentSanatoriumController extends Controller
             $documentSanatorium->sanatoriumsAdditional()->sync($syncData);
             $documentSanatorium->document->update(['status' => $status]);
 
-            if ($status === DocumentStatus::SENDED && !$wasSent) {
+            if ($status === DocumentStatus::SENDED && ! $wasSent) {
                 $sendAction->execute($documentSanatorium->document);
             }
         });
