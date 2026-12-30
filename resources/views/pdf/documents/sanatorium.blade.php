@@ -95,7 +95,7 @@
         мне{{ $totalVacationPackages > 1 ? ' и моей семье' : '' }}:
     </div>
 
-    1. {{ $data->getUserNameDative() }} {{ $data->getUserBirthday() }} г.р., {{ $data->getUserPosition() }} {{ $data->getUserDepartment() }}
+    1. {{ $data->getUserNameDative() }} {{ $data->getUserBirthday() }} г.р., {{ $data->getUserPositionDative() }} {{ $data->getUserDepartmentGenitive() }}
     {{ $data->getUserRelatives() ? ';' : '' }}
     <br />
     @foreach($data->getUserRelatives() as $index => $member)

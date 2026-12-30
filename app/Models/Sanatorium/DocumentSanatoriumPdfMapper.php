@@ -68,6 +68,11 @@ class DocumentSanatoriumPdfMapper
         return app(RussianCaseDeclensionService::class)->genitive($this->documentSanatorium->user_department);
     }
 
+    public function getUserPositionDative(): string
+    {
+        return app(RussianCaseDeclensionService::class)->dative($this->documentSanatorium->user_position);
+    }
+
     public function getUserTelephoneInner(): string|null
     {
         return $this->documentSanatorium->user_telephone_inner;
